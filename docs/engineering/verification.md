@@ -25,6 +25,8 @@ The techniques live in four tables, split by where they run: **pre-production** 
 
 Per addition and run time decide between two checks that both catch a failure. Setup weighed against payoff decides whether to propose a technique the repo doesn't have yet.
 
+One pre-production row is not a test: an **agent-driven run** runs the changed thing the way its user meets it (a command, a page, a report), by the repo's verify steps in its `AGENTS.md` or `CLAUDE.md`, captures the output, probes once off the happy path, and gives a verdict. It never reruns the suite.
+
 Risks that only production shows (real traffic, real config, scale) get no test in the session. The agent names a **guard** for each one instead, in the Guards line of the PR's Merge Danger section.
 
 ## Common questions
@@ -41,6 +43,7 @@ Because the alternative is silence about the riskiest part of the change. Naming
 
 - Each risk in the work log has a check that goes red on it, a named guard, or a follow-up saying why neither exists.
 - Slow checks run before the PR when the diff touches what they guard, not on every cycle.
+- A change that reaches something runnable has captured output from running it in the PR, not only a test result.
 - PRs that carry a production-only risk have a Guards line naming the signal that decides rollback.
 
 ## Where it fits
