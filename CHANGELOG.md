@@ -1,5 +1,11 @@
 # mattpocock-skills
 
+## 1.7.0
+
+### Minor Changes
+
+- [#16](https://github.com/JackSwingle01/skills/pull/16) [`b212786`](https://github.com/JackSwingle01/skills/commit/b212786e5781016dca339ab1a8039a438541d4fa) Thanks [@JackSwingle01](https://github.com/JackSwingle01)! - **`verification`** gains an **agent-driven run** row: run the changed thing by the repo's verify steps (a report counts), capture the output, probe once, and give a verdict, never rerunning the suite. Its definitions now judge the product in both: verification against the spec, validation against the user's need. **`implement`** checks each acceptance criterion with that row instead of an unspecified end-to-end validation.
+
 ## 1.6.0
 
 ### Minor Changes
