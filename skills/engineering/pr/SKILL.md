@@ -31,6 +31,8 @@ Use this template for writing the PR body:
 - **Before:** <screenshot/output/failing test run>
   **After:** <screenshot/output/passing test run>
 
+**Judge:** <what only the reviewer can decide, and where to look; omit when no human review>
+
 ## Merge Danger
 
 **Door:** <one-way or two-way>
@@ -187,9 +189,13 @@ The work log's `Follow-up` lines, one bullet each, verbatim. With none, drop the
 
 Concrete evidence that the change works. Show a before and after.
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
+Screenshots are S-tier, when the environment is set up for it and the change is visual.
 
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+An agent-driven run (`verification`) is A-tier: what was driven, what it showed, the probe, and the verdict. Paste the captured output; link screenshots from where the repo's verify steps put them.
+
+A test that failed and now passes is B-tier. Show the exact test, using pseudocode. "Tests are green" on its own is a claim, not evidence.
+
+When `verification` chose a human review, end the section with a **Judge:** line naming what only the reviewer can decide (the feel of a flow, a wording, a layout) and where to look.
 
 ### Merge Danger
 

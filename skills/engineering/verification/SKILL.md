@@ -5,7 +5,7 @@ description: Choose and schedule checks. Use when deciding which kind of test or
 
 # Verification
 
-**Verification** asks whether the code does what the spec says. **Validation** asks whether the spec says what the user needs. Know which one each check performs: a green verification suite says nothing about validation.
+**Verification** asks whether the product does what the spec says. **Validation** asks whether the product does what the user needs, which includes whether the spec asked for the right thing. Know which one each check performs: a green verification suite says nothing about validation.
 
 This skill decides which check to add and when to run it. How to write a good test at a seam lives in `tdd`.
 

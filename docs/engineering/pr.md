@@ -19,7 +19,7 @@ Type `/pr`, or the agent reaches for it automatically whenever it is writing a P
 Three sections, in this order:
 
 - **Summary**: one or more small visuals, each placed next to the short text it supports. Use one, sometimes several, rarely all of them. Keep only the calls, files, props, and boundaries the reviewer needs.
-- **Evidence**: a before and after. A screenshot is the strongest evidence when the change is visual and the environment can take one. Otherwise, use the exact test that failed and now passes, written as pseudocode, or the console output that changed.
+- **Evidence**: a before and after. A screenshot is the strongest evidence when the change is visual and the environment can take one. Next is an agent-driven run from [verification](../../skills/engineering/verification/SKILL.md): what was driven, what it showed, the probe and the verdict. Then the exact test that failed and now passes, written as pseudocode. When only you can judge the result, a **Judge:** line says what to look at.
 - **Merge Danger**: whether the change is a **one-way door** or a **two-way door**, and its **blast radius**. A two-way door is cheap to reverse; a one-way door (a destructive migration, a public API removal, a hard-to-reverse decision) is not. Blast radius names what could break if the change is wrong: layout shift, consumers of an API, mobile responsiveness. **Guards** names the production guards (a feature flag, a canary, the signal that decides rollback) that [verification](../../skills/engineering/verification/SKILL.md) picked for risks no pre-merge check catches.
 
 The door call is the leading idea. It changes "is this safe to merge?" from a gut feeling into a stated claim the reviewer can disagree with. It also tells them where to spend their human review. Skim a two-way door with a small blast radius, and read a one-way door slowly.
@@ -56,7 +56,7 @@ No. It writes the body at one point in time, and a PR that changes under review 
 
 **My change has no UI. What goes in Evidence?**
 
-Everything except the screenshot. The screenshot is the strongest evidence only when the change is visual. For a migration, a background job or a refactor, the evidence is the exact test that failed before and passes now, or the console output that changed. "Tests are green" on its own is a claim, not a before and after.
+Everything except the screenshot. The screenshot is the strongest evidence only when the change is visual. For a migration, a background job or a CI script, drive it and paste what it printed, or show the exact test that failed before and passes now. "Tests are green" on its own is a claim, not a before and after.
 
 **Can it mark the body as written by an LLM?**
 
