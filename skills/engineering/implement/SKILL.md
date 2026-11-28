@@ -26,7 +26,7 @@ Call the Skill tool with "tdd" where possible, at pre-agreed seams. If the spec 
 
 Use whatever lint, typecheck, and test commands the repo has, at `verification`'s cadence.
 
-After the tests pass, run the agent-driven run and the human review `verification` chose for each acceptance criterion, by the repo's verify steps (`verification`'s PRE-PRODUCTION.md says how). Log any criterion you couldn't check that way as a Follow-up with what was missing.
+After the tests pass, check each acceptance criterion with an agent-driven run (`verification`), and log any you couldn't check as a Follow-up with what was missing.
 
 Commit your work to the current branch, following the repo's commit conventions.
 
