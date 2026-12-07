@@ -35,6 +35,9 @@ Other skills use those agreed seams later. [tdd](../../skills/engineering/tdd/SK
 
 ## Common questions
 
+**I said "share everything", and by the ticket it had become "share the records".**
+That is the drift this skill now guards against. A summary is softer than what you said, and each later step (tickets, then the build) softens it again, until the build changes as little as its criteria allow. So the spec opens with an **Intent** section that quotes your own sentences word for word, and an **End state** section: what is true when everything is built, and what no longer exists. Every ticket carries both, and `implement` builds to them over its criteria. Stages are yours as well: the spec adds a "no behaviour change" first step only if you asked for one.
+
 **Where did `/to-prd` go?**
 It is this skill, renamed in v1.1. "Spec" is now the one term used throughout, and the old `to-prd` slug no longer works, so reinstall under the new name. The old vocabulary is replaced by the pair *spec* and *tickets*. The spec is the destination and the decisions that fix it. The tickets are the steps that get there. If you change direction, delete the unfinished tickets and keep the spec.
 
@@ -68,6 +71,8 @@ A tracker issue may not return a very large spec in full, and there is no local 
 - It shows you the seams before it writes, and proposes as few as it can.
 - It uses your project's nouns, not generic product-management boilerplate.
 - You remember making every decision in it. It invented nothing to fill a section.
+- Its Intent section is your words, and reading it you recognise how far you meant to go.
+- Its End state lists what will no longer exist, by name.
 - The out-of-scope section lists real things. The things you refused are usually the most useful lines on the page.
 
 ## Where it fits

@@ -16,11 +16,13 @@ Publish to the repo's issue tracker and follow its documented ticket conventions
 
 Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
 
+Find the **intent** and the **end state**: the spec's sections of those names, or, working from a conversation, the user's own sentences about what they want and how far, quoted word for word, and what is true when all of it is built. Read the intent at full strength. Every ticket carries both, and each ticket is one move toward the end state.
+
 ### 2. Explore the codebase (optional)
 
 If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect DRs (decision records) in the area you're touching.
 
-Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
+Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change." A prefactor is a move that keeps behaviour, so it fits only where the end state behaves the same; merging two copies of an idea, or moving one kind of thing onto another's rules, is the change itself, and its ticket is judged on what the end state should do.
 
 ### 3. Draft vertical slices
 
@@ -34,6 +36,8 @@ Before drafting, read the repo's ticket conventions: its ticket format, and its 
 - A completed slice is demoable or verifiable on its own
 - Each slice is sized to fit in a single fresh context window
 - Any prefactoring should be done first
+- Each ticket's **What to build** is everything it moves to the end state, renames and deletions included: the parallel copy it retires is deleted in the same ticket, and the name the end state uses is the name it lands with
+- Each acceptance criterion checks the intent: a criterion that would pass on a half-done move is a proxy, so sharpen it until only the full move passes
 
 </vertical-slice-rules>
 
@@ -43,17 +47,19 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 ### 4. Quiz the user
 
-Present the proposed breakdown as a numbered list. For each ticket, show:
+Present the proposed breakdown as a numbered list. For each ticket, show its full text as it will be published (What to build and every acceptance criterion), plus:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Yours**: every constraint, criterion, stage or deferral that is yours rather than the user's or the spec's (a "no behaviour change" gate, a follow-up, a narrower scope), each flagged for the user to keep or cut
 
 Ask the user:
 
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
+- Read together, do the tickets reach the end state, or does something it names fall between them?
 
 Iterate until the user approves the breakdown.
 
@@ -77,9 +83,13 @@ Do NOT close or modify a parent issue that existed before this run.
 
 A link to the spec file or parent issue this ticket came from (omit if there is neither).
 
+## Intent
+
+The intent from the spec or conversation, quoted word for word, and the end state this ticket moves toward. It ranks above the sections below: where a criterion and the intent disagree, the intent holds and the implementer raises the conflict.
+
 ## What to build
 
-The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
+The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation, with the renames and deletions it brings toward the end state. Everything named here is built in this ticket.
 
 ## Acceptance criteria
 

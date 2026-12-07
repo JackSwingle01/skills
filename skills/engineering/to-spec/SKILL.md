@@ -10,15 +10,27 @@ This skill takes the current conversation context and codebase understanding and
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any DRs (decision records) in the area you're touching.
 
-2. Call the Skill tool with "codebase-design" for the vocabulary of modules, interfaces, depth, and seams. Then sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. Collect the user's **intent**: every sentence in which they said what they want and how far it goes, quoted word for word from the conversation. Read each at full strength. "They should share everything" means everything that can be shared, down to names and types, not the records alone. Then write the **end state** the intent implies: what is true of the codebase when the whole spec is built, and the list of things that no longer exist then (parallel copies, old names, stand-ins). The intent and the end state are the measure every later section, ticket and build is checked against.
+
+3. Stages are the user's. Write a stage into the spec only when the user asked for it or approved it in the conversation, and say for each what it leaves short of the end state. A stage that changes no behaviour fits only where the end state itself behaves the same; merging two copies of an idea, or moving one kind of thing onto another's rules, changes behaviour by design.
+
+4. Call the Skill tool with "codebase-design" for the vocabulary of modules, interfaces, depth, and seams. Then sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below and save it wherever this repo keeps specs (check `AGENTS.md`/`CLAUDE.md`, or look for an existing spec folder). If the repo has none, use `docs/specs/`. Name the file `YYYY-MM-DD-feature-name.md`.
+5. Write the spec using the template below and save it wherever this repo keeps specs (check `AGENTS.md`/`CLAUDE.md`, or look for an existing spec folder). If the repo has none, use `docs/specs/`. Name the file `YYYY-MM-DD-feature-name.md`.
 
 A spec is a dated record of what was planned. Open it as its own pull request, on a branch named by the repo's conventions, before the build starts, so the plan is reviewed on its own. Don't update it after the build: lasting decisions belong in DRs and lasting terms in the glossary.
 
 <spec-template>
+
+## Intent
+
+The user's own sentences from the conversation, quoted word for word, that say what they want and how far it goes. Nothing paraphrased.
+
+## End state
+
+What is true when the whole spec is built, and what no longer exists then. Every ticket cut from this spec carries this section.
 
 ## Problem Statement
 
@@ -66,7 +78,7 @@ A list of testing decisions that were made. Include:
 
 ## Out of Scope
 
-A description of the things that are out of scope for this spec.
+The things the user put out of scope, in their words where they gave them. Scope the user did not cut stays in.
 
 ## Further Notes
 

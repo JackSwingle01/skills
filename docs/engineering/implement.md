@@ -81,6 +81,9 @@ Probably not. The ticket is more likely too big. A run does codebase exploration
 
 The agent resolved `#2` against another numbered list in context, such as a todo file or checklist, rather than the configured tracker. `implement` now fetches a passed reference from the issue tracker and states its title before starting, and asks when the reference is ambiguous. Check that title matches the ticket you meant; passing the issue URL or `owner/repo#2` removes the ambiguity entirely.
 
+**It met every criterion and still missed the point of the ticket.**
+The criteria check the intent; they are not the whole of it. `implement` reads the ticket's intent (or the linked spec's intent and end state) first and builds to that. A criterion that pulls against the intent stops it to ask you, or, with nobody present, makes the pull request a draft that names the conflict. Work the ticket names is built in the pull request, not parked as a follow-up.
+
 ## It's working if
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
