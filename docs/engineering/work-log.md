@@ -37,7 +37,7 @@ No. This one is scoped to a ticket and feeds review, the PR, and retros. If your
 ## It's working if
 
 - A file appears in `.agent-logs/` with a hypothesis in it before the first code change.
-- An unattended build's PR has a Revisions section, and it reads as a list of things that went differently from the plan, or says `No revisions.`
+- An unattended build's PR with revisions has a Revisions section, and it reads as a list of things that went differently from the plan.
 - `git status` never shows the log.
 
 ## Where it fits

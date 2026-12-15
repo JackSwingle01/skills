@@ -45,12 +45,12 @@ Use this template for writing the PR body:
 
 <optional: potential ramifications of merge>
 
-**Guards:** <release guards from `verification`, or none>
+**Guards:** <release guards from `verification`>
 ````
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+Skip all preambles and keep prose brief. A section or line with nothing to say is dropped, heading and all: never write `None`, `N/A`, or `No revisions.` Use the user's domain language from `GLOSSARY.md`.
 
 ### Summary
 
@@ -187,11 +187,11 @@ Revised: totals computed in both Invoice and Cart → Cart calls Invoice.total
 Revised (review): Refund recomputed tax → Refund calls Invoice.total
 ```
 
-The code block is the whole section. Each line was written at the moment the approach changed, so it is a record; copy it as it stands. When the section is included and there are no revisions, it is the one line `No revisions.`: the absence is a signal too.
+The code block is the whole section. Each line was written at the moment the approach changed, so it is a record; copy it as it stands.
 
 ### Follow-ups
 
-The work log's `Follow-up` lines, one bullet each, verbatim. With none, drop the section.
+The work log's `Follow-up` lines, one bullet each, verbatim.
 
 ### Evidence
 

@@ -20,10 +20,12 @@ Up to six sections, in this order:
 
 - **Summary**: one or more small visuals, each placed next to the short text it supports. Use one, sometimes several, rarely all of them. Keep only the calls, files, props, and boundaries the reviewer needs.
 - **Why**: one to three sentences on the problem the change solves and why this approach, linking the ticket, spec, or issue. For a bug fix, the root cause. The reviewer can only judge whether the diff is right if they know what it was for.
-- **Revisions**: only when the build ran without a human in the loop (a parent agent or scheduled job dispatched it, or you were AFK). It copies the `Cause:` lines from the commits and the `Revised` lines from the [work-log](../../skills/engineering/work-log/SKILL.md) verbatim, or says `No revisions.` If you were in the session, you saw the approach change as it happened, so the section is left out.
-- **Follow-ups**: the work log's `Follow-up` lines, dropped when there are none.
+- **Revisions**: only when the build ran without a human in the loop (a parent agent or scheduled job dispatched it, or you were AFK). It copies the `Cause:` lines from the commits and the `Revised` lines from the [work-log](../../skills/engineering/work-log/SKILL.md) verbatim. If you were in the session, you saw the approach change as it happened, so the section is left out.
+- **Follow-ups**: the work log's `Follow-up` lines.
 - **Evidence**: a before and after. A screenshot is the strongest evidence when the change is visual and the environment can take one. Otherwise, use the exact test that failed and now passes, written as pseudocode, or the console output that changed.
 - **Merge Danger**: whether the change is a **one-way door** or a **two-way door**, and its **blast radius**. A two-way door is cheap to reverse; a one-way door (a destructive migration, a public API removal, a hard-to-reverse decision) is not. Blast radius names what could break if the change is wrong: layout shift, consumers of an API, mobile responsiveness. **Guards** names the production guards (a feature flag, a canary, the signal that decides rollback) that [verification](../../skills/engineering/verification/SKILL.md) picked for risks no pre-merge check catches.
+
+A section with nothing in it is dropped, heading and all, rather than filled with `None`. That includes the **Guards** line when the change has no production-only risk.
 
 The door call is the leading idea. It changes "is this safe to merge?" from a gut feeling into a stated claim the reviewer can disagree with. It also tells them where to spend their human review. Skim a two-way door with a small blast radius, and read a one-way door slowly.
 
