@@ -49,5 +49,5 @@ Never rewrite or delete a line once written. A later line that contradicts an ea
 When another skill needs the log, pass it the path, not a summary.
 
 - `code-review`: a divergence from the hypothesis, or a changed pre-existing test, with no matching `Revised` line is a finding.
-- `pr`: copies the `Revised` lines verbatim into Revisions and the `Follow-up` lines into Follow-ups.
+- `pr`: copies the `Revised` lines verbatim into Revisions when the build ran without a human in the loop, and the `Follow-up` lines into Follow-ups.
 - `retro`: reads each revision as a surprise; a `(term)` tag is a glossary gap.

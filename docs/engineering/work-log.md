@@ -21,14 +21,14 @@ A **revision** is a fact and an action: `Revised: totals computed in both Invoic
 | Reader | What it does with the log |
 | --- | --- |
 | [code-review](../../skills/engineering/code-review/SKILL.md) | Flags any divergence from the hypothesis, or changed pre-existing test, with no matching revision |
-| [pr](../../skills/engineering/pr/SKILL.md) | Copies the revisions verbatim into the PR's Revisions section, and the follow-ups into Follow-ups |
+| [pr](../../skills/engineering/pr/SKILL.md) | Copies the revisions verbatim into the PR's Revisions section when nobody watched the build, and the follow-ups into Follow-ups |
 | [retro](../../skills/engineering/retro/SKILL.md) | Treats each revision as a surprise; one that recurs across PRs is its strongest candidate, and a `(term)` tag points at the glossary |
 
 ## Common questions
 
 **Why isn't the log committed?**
 
-It is scaffolding for one ticket. What's worth keeping leaves the log by two routes: the revisions get copied into the PR body, and the confirmed cause of a bug goes into the commit message. Committing the log as well would leave a second, drifting copy in the tree.
+It is scaffolding for one ticket. What's worth keeping leaves the log by two routes: the revisions get copied into the PR body when the build ran unattended, and the confirmed cause of a bug goes into the commit message. Committing the log as well would leave a second, drifting copy in the tree.
 
 **Is this the same as the work-log skill some harnesses ship?**
 
@@ -37,7 +37,7 @@ No. This one is scoped to a ticket and feeds review, the PR, and retros. If your
 ## It's working if
 
 - A file appears in `.agent-logs/` with a hypothesis in it before the first code change.
-- Your PR has a Revisions section, and it reads as a list of things that went differently from the plan, or says `No revisions.`
+- An unattended build's PR has a Revisions section, and it reads as a list of things that went differently from the plan, or says `No revisions.`
 - `git status` never shows the log.
 
 ## Where it fits

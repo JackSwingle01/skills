@@ -1,6 +1,6 @@
 ## What it does
 
-`pr` defines the shape of a pull request body: a **Summary** that shows the change, **Evidence** that it works, and a **Merge Danger** call on how risky it is to land. It is a format reference, not a workflow. It does not push a branch, open the PR, or decide what goes into it. It tells the agent what the body should look like when it writes one.
+`pr` defines the shape of a pull request body: a **Summary** that shows the change, a **Why** that says what problem it solves, **Evidence** that it works, and a **Merge Danger** call on how risky it is to land. It is a format reference, not a workflow. It does not push a branch, open the PR, or decide what goes into it. It tells the agent what the body should look like when it writes one.
 
 The summary is a visual, not a paragraph. A default PR body describes the diff in prose. This one picks the **smallest view** that makes the key point clear (pseudocode, a call tree, a component tree, a file tree, a Mermaid diagram, or a shaped diff) and keeps the words around it brief. The reviewer already has the diff open, so the body shows them its shape before they read it.
 
@@ -16,9 +16,12 @@ Type `/pr`, or the agent reaches for it automatically whenever it is writing a P
 
 ## The template
 
-Three sections, in this order:
+Up to six sections, in this order:
 
 - **Summary**: one or more small visuals, each placed next to the short text it supports. Use one, sometimes several, rarely all of them. Keep only the calls, files, props, and boundaries the reviewer needs.
+- **Why**: one to three sentences on the problem the change solves and why this approach, linking the ticket, spec, or issue. For a bug fix, the root cause. The reviewer can only judge whether the diff is right if they know what it was for.
+- **Revisions**: only when the build ran without a human in the loop (a parent agent or scheduled job dispatched it, or you were AFK). It copies the `Cause:` lines from the commits and the `Revised` lines from the [work-log](../../skills/engineering/work-log/SKILL.md) verbatim, or says `No revisions.` If you were in the session, you saw the approach change as it happened, so the section is left out.
+- **Follow-ups**: the work log's `Follow-up` lines, dropped when there are none.
 - **Evidence**: a before and after. A screenshot is the strongest evidence when the change is visual and the environment can take one. Otherwise, use the exact test that failed and now passes, written as pseudocode, or the console output that changed.
 - **Merge Danger**: whether the change is a **one-way door** or a **two-way door**, and its **blast radius**. A two-way door is cheap to reverse; a one-way door (a destructive migration, a public API removal, a hard-to-reverse decision) is not. Blast radius names what could break if the change is wrong: layout shift, consumers of an API, mobile responsiveness. **Guards** names the production guards (a feature flag, a canary, the signal that decides rollback) that [verification](../../skills/engineering/verification/SKILL.md) picked for risks no pre-merge check catches.
 
@@ -66,6 +69,8 @@ Not by itself. One user's approach is a standing instruction in the repo's agent
 
 - You can tell what the PR changes from the Summary visual alone, before opening the diff.
 - The body has no preamble: it starts at the Summary heading.
+- The Why names the problem, not the change; you could reject the PR from it alone if the problem isn't one you want solved.
+- A PR from a session you sat through has no Revisions section; one from an unattended run does.
 - The Evidence section shows a before and an after, not a claim that tests pass.
 - Every PR states a door and a blast radius, and the one-way doors are the ones you slow down on.
 
