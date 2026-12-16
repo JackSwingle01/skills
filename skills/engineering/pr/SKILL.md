@@ -16,6 +16,10 @@ Use this template for writing the PR body:
 
 <diagram, diff-sketch, or tree>
 
+## Why
+
+<the problem this solves, and why this approach>
+
 ## Revisions
 
 ```text
@@ -41,12 +45,12 @@ Use this template for writing the PR body:
 
 <optional: potential ramifications of merge>
 
-**Guards:** <release guards from `verification`, or none>
+**Guards:** <release guards from `verification`>
 ````
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+Skip all preambles and keep prose brief. A section or line with nothing to say is dropped, heading and all: never write `None`, `N/A`, or `No revisions.` Use the user's domain language from `GLOSSARY.md`.
 
 ### Summary
 
@@ -167,7 +171,13 @@ Place each visual next to the short text it supports. Keep only the calls, files
 
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
 
+### Why
+
+One to three sentences: the problem the change solves and why this approach over the obvious alternative. Take the problem from the ticket, spec, or issue and link it; for a bug fix, the root cause. Skip what the Summary already shows. A reviewer who knows the why can judge whether the diff answers it.
+
 ### Revisions
+
+Include this section only when the work ran without a human in the loop: a parent agent or scheduled job dispatched it, or the user was AFK for the build. With a person in the session, they saw the approach change as it happened; drop the section.
 
 The `Cause:` lines from the branch's commit messages (`git log <base>..HEAD`), then the `Revised` lines from the work log, if the caller passed one. Copy them verbatim, in order, tags kept:
 
@@ -177,11 +187,11 @@ Revised: totals computed in both Invoice and Cart → Cart calls Invoice.total
 Revised (review): Refund recomputed tax → Refund calls Invoice.total
 ```
 
-The code block is the whole section. Each line was written at the moment the approach changed, so it is a record; copy it as it stands. With no revisions, the section is the one line `No revisions.`: the absence is a signal too.
+The code block is the whole section. Each line was written at the moment the approach changed, so it is a record; copy it as it stands.
 
 ### Follow-ups
 
-The work log's `Follow-up` lines, one bullet each, verbatim. With none, drop the section.
+The work log's `Follow-up` lines, one bullet each, verbatim.
 
 ### Evidence
 
