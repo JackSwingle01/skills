@@ -1,5 +1,15 @@
 # mattpocock-skills
 
+## 1.8.0
+
+### Minor Changes
+
+- [#18](https://github.com/JackSwingle01/skills/pull/18) [`4c25519`](https://github.com/JackSwingle01/skills/commit/4c255193515ef6f4328e7f3d8b407fb0e45d1795) Thanks [@JackSwingle01](https://github.com/JackSwingle01)! - `to-spec`, `to-tickets` and `implement` carry the user's intent at full strength from the conversation to the build. A spec opens with the user's own words (Intent) and what is true when it is built (End state); stages are the user's. Every ticket carries both and is checked against them; the quiz shows each ticket's full text and flags every constraint the agent added. `implement` builds to the intent over the criteria, and the work a ticket names is not left as a follow-up.
+
+- [#20](https://github.com/JackSwingle01/skills/pull/20) [`b5bf120`](https://github.com/JackSwingle01/skills/commit/b5bf120cb7daf44775df59814c1b20d23fdd96f2) Thanks [@JackSwingle01](https://github.com/JackSwingle01)! - **`pr`** adds a **Why** section after the Summary: the problem the change solves and why this approach, linked to its ticket, spec, or issue. The **Revisions** section now appears only when the build ran without a human in the loop; a person in the session saw the approach change as it happened. **`dev-flow`** no longer says each ticket's PR carries the revisions: the work log keeps them.
+
+  Any section or line with nothing to say, **Guards** included, is now dropped instead of written as `None` or `No revisions.`
+
 ## 1.7.0
 
 ### Minor Changes
