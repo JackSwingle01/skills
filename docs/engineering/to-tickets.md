@@ -55,6 +55,9 @@ Where even the batches can't stay green alone, they share an integration branch 
 
 ## Common questions
 
+**The tickets were more conservative than the spec: a "no behaviour change" gate nobody asked for, the hard part left as a follow-up.**
+Splitting invites it. A narrow move that changes nothing is easy to check, so it looks like a good slice, and a criterion like "identical output" then binds the build to the old behaviour. Every ticket now carries the spec's intent and end state, quoted, and ranks them above its own criteria. The quiz shows each ticket's full text, criteria included, and flags every constraint, stage or deferral that came from the agent rather than from you, so you can cut it before anything is published.
+
 **It produced twelve tickets for a three-line change.**
 Over-decomposition is the most reported problem with this skill, and many users see it. The model defaults to atomic units and loses the grouping that would make them meaningful. The quiz step is where you fix this. Ask it to merge tickets, and it will. There is also a lower limit. If the whole change fits in one context window, you don't need this skill at all. Go straight to [implement](../../skills/engineering/implement/SKILL.md).
 
@@ -87,6 +90,8 @@ The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is
 - Nothing in a ticket body is a file path or a line number, except a snippet a prototype produced.
 - Each ticket reads like something a fresh session could finish without you in the room.
 - Prefactoring, where it found any, is at the front of the order rather than mixed into feature tickets.
+- Every ticket opens with your intent in your words, and the quiz flagged each constraint you didn't set.
+- Read together, the tickets reach the end state: nothing it names falls between them.
 
 ## Where it fits
 
