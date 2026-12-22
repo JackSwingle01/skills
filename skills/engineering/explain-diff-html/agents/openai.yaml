@@ -1,0 +1,3 @@
+interface:
+  display_name: "Explain Diff HTML"
+  short_description: "Explain a code change as an interactive HTML page"

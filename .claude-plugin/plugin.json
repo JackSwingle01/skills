@@ -35,6 +35,7 @@
     "./skills/engineering/codebase-design",
     "./skills/engineering/code-review",
     "./skills/engineering/pr",
+    "./skills/engineering/explain-diff-html",
     "./skills/engineering/retro",
     "./skills/engineering/mechanize",
     "./skills/engineering/verification",

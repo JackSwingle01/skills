@@ -81,6 +81,7 @@ Off the flow entirely, for when the situation calls for them.
 - **`/to-questionnaire`**: when the blocker is in someone else's head, write them a questionnaire.
 - **`wizard`**: an interactive script for steps only a human can take (credentials, dashboards, one-off cutovers).
 - **`/wait-what`**: re-pitch a message that didn't land, in plain words and glossary terms.
+- **`explain-diff-html`**: understand a code change, diff, branch, or PR through an interactive HTML page with diagrams and a quiz. Useful before reviewing or merging a pull request you didn't follow closely.
 - **`/teach`**: learn a concept over several sessions.
 - **`writing-for-agents`**: the reference for writing skills, `AGENTS.md`, and other docs agents read.
 - **`transcript-tally`**: numbers from agent transcripts (calls, time, stops, denials, cost) for comparing runs. `/retro` and `/mechanize` load it.
