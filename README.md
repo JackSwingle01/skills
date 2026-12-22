@@ -154,5 +154,6 @@ General workflow tools, not code-specific.
 
 **Model-invoked**
 
+- **[decision-deck](./skills/productivity/decision-deck/SKILL.md)**: Turn a pile of open questions into a clickable page you answer in about 30 seconds each, with a picture per option and answers to paste back.
 - **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.

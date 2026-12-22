@@ -60,7 +60,7 @@ The one exception is the **smart zone**: the window (~150k tokens on state-of-th
 
 - **Something's broken** → `diagnosing-bugs`. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression between two known-good states. It builds a feedback loop that goes red on *this* bug before theorising, then fixes with a regression test held to `tdd`'s standard. If the real finding is that there's no good seam to lock the bug down, that's a job for `/improve-codebase-architecture`.
 - **A huge, foggy effort, too big for one session** → `/wayfinder`. It charts a map of decision tickets and resolves them one per session, producing decisions, not deliverables. When the map clears, it joins the main flow at `/to-spec`. Save it for exactly that, never a well-scoped feature.
-- **Loose ends from merged PRs** → `loose-ends`, run on demand or daily by a scheduled job. It files the follow-ups, unattended decisions and new terms that merged PRs left behind as one grilling ticket, which enters the main flow at `/grill-with-docs`.
+- **Loose ends from merged PRs** → `loose-ends`, run on demand or daily by a scheduled job. It files the follow-ups, unattended decisions and new terms that merged PRs left behind as one grilling ticket, which enters the main flow at `/grill-with-docs`. When its questions are separate small calls, answer them with `decision-deck` instead.
 - **Codebase upkeep** → `/improve-codebase-architecture` surveys for deepening opportunities. Picking one generates an idea that enters the main flow at `/grill-with-docs`.
 - **Agent upkeep** → `/mechanize`. When a skill or an automated agent job spends its tokens fetching, copying, or formatting, it moves that mechanical work into a pre-fetched brief or a bundled script, leaving the model the judgment and the writing. `/retro` looks at one session; `/mechanize` looks across a job's runs.
 
@@ -78,6 +78,7 @@ Off the flow entirely, for when the situation calls for them.
 
 - **`/grill-me`**: the same interview as `/grill-with-docs`, but saves nothing. Use it when there is no repo under the work.
 - **`grilling`**: the interview primitive itself, run inside `/grill-me`, `/grill-with-docs`, `/triage`, `/wayfinder`, and `/improve-codebase-architecture`.
+- **`decision-deck`**: when many decisions are waiting on you, a page with one per screen, a recommendation and a picture for each option, and answers to paste back.
 - **`/to-questionnaire`**: when the blocker is in someone else's head, write them a questionnaire.
 - **`wizard`**: an interactive script for steps only a human can take (credentials, dashboards, one-off cutovers).
 - **`/wait-what`**: re-pitch a message that didn't land, in plain words and glossary terms.
