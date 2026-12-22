@@ -22,13 +22,13 @@ One long page with a table of contents, in four sections:
 - **Background**: the existing system, first broadly for a newcomer (skip it if you know the code), then narrowed to what this change touches.
 - **Intuition**: the essence of the change, with concrete toy data and diagrams.
 - **Code**: a high-level walkthrough, grouped in the order that makes sense to read, not the order of the files.
-- **Quiz**: five multiple-choice questions with feedback on each answer. They are meant to need the substance of the change, without being gotchas.
+- **Quiz**: five multiple-choice questions with feedback on each answer. Options are written as **lookalikes** and shuffled each time the page loads, so neither length nor position gives the answer away.
 
 ## Common questions
 
 **Where does the file go?**
 
-Outside the repo, so it never lands in version control, with a filename that starts with the date so explanations sort by time. The skill's example path is under `/tmp`, which many systems clear, so move a page you want to keep or name another folder when you ask.
+Outside the repo, so it never lands in version control, with a filename that starts with the date so explanations sort by time. The default folder is `/tmp`, which many systems clear, so name another folder when you ask for a page you want to keep.
 
 **Does it replace a code review?**
 
@@ -38,6 +38,7 @@ No. The page explains what the change does and can be wrong about it, like any g
 
 - You can explain the change to someone else after the Intuition section, before reading any code.
 - The diagrams show example data moving through the system, not only labelled boxes.
+- Picking the longest, most careful-sounding quiz option doesn't get you a passing score.
 - Getting a quiz question wrong sends you back to a part of the change you had skimmed.
 - The page opens on its own in a browser, and `git status` in the repo stays clean.
 
