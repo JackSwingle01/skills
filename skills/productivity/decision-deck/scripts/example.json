@@ -1,0 +1,65 @@
+{
+  "id": "shop-returns-v1",
+  "title": "Returns: 6 items, 2 questions for you",
+  "questions": [
+    {
+      "id": "refund-timing",
+      "title": "When a customer sends something back, when do they get their money?",
+      "now": "Today they wait until the warehouse has opened the parcel, about 9 days. Last month 41 of 120 support emails about returns asked where the money was.",
+      "options": [
+        {
+          "title": "When the courier scans it",
+          "recommended": true,
+          "picture": {
+            "steps": [{ "label": "Drop off" }, { "label": "Scanned", "mark": true }, { "label": "Arrives" }, { "label": "Checked" }],
+            "caption": "Money back on about day 1"
+          },
+          "why": "Removes the wait that most of those emails are about.",
+          "catch": "An empty box gets refunded too. That was 3 parcels last year."
+        },
+        {
+          "title": "When the warehouse has checked it",
+          "picture": {
+            "steps": [{ "label": "Drop off" }, { "label": "Scanned" }, { "label": "Arrives" }, { "label": "Checked", "mark": true }],
+            "caption": "Money back on about day 9, as now"
+          },
+          "why": "Nothing is paid for a bad return.",
+          "catch": "The emails keep coming."
+        }
+      ],
+      "followups": [
+        { "q": "Don't we already refund early for some people?", "a": "Only by hand, when support is asked. There is no rule." }
+      ],
+      "background": [
+        "Raised by the agent that built the returns page in [#88](https://example.com/pull/88) on May 3. It kept the old timing because the ticket was only about the page.",
+        { "quote": "Refunds are issued on receipt of goods.", "source": "[Returns policy](https://example.com/policy), written before the courier sent scan events" }
+      ]
+    },
+    {
+      "id": "return-window",
+      "title": "How long should people have to send something back?",
+      "now": "30 days. Two shops you compared us with give more.",
+      "options": [
+        {
+          "title": "60 days",
+          "recommended": true,
+          "picture": { "bars": [{ "label": "Us", "value": 60, "text": "60 days", "line": 30 }, { "label": "Shop A", "value": 60, "text": "60" }, { "label": "Shop B", "value": 90, "text": "90" }], "caption": "Dashed line: today" },
+          "why": "Matches the nearer of the two.",
+          "catch": "Winter stock can come back in spring. Not measured."
+        },
+        {
+          "title": "Keep 30 days",
+          "picture": { "bars": [{ "label": "Us", "value": 30, "text": "30 days", "line": 30 }, { "label": "Shop A", "value": 60, "text": "60" }, { "label": "Shop B", "value": 90, "text": "90" }], "caption": "Dashed line: today" },
+          "why": "No change to stock planning."
+        }
+      ],
+      "background": ["You asked for the comparison on April 28."]
+    }
+  ],
+  "routine": [
+    { "id": "typo", "title": "Fix the spelling of \"recieved\" on the returns page", "why": "Customers see it on the last step. No other change." }
+  ],
+  "dropped": [
+    { "title": "Let people print the returns label at home.", "why": "Already live since [#91](https://example.com/pull/91)." }
+  ]
+}

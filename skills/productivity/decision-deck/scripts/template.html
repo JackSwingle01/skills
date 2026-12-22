@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171513);--ink:light-dark(#161412,#f1ede8);--mut:light-dark(#625c55,#b0a89f);--line:light-dark(#d8d3cc,#3b3631);--soft:light-dark(#f1eeea,#24211e);--acc:light-dark(#b8321a,#ff8a6b);--on:light-dark(#fff,#171513);--pick:light-dark(#fdeee9,#38211a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header,main,nav .in{max-width:1120px;margin:auto;padding-inline:max(4vw,16px)}
+header{display:flex;gap:8px;padding-block:14px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tab{min-width:44px;height:44px;padding:0 12px;border:0;border-radius:6px;background:var(--soft)}
+.tab.done{background:var(--ink);color:var(--bg)}.tab[aria-current]{box-shadow:inset 0 -4px var(--acc)}
+main{padding-block:14px 120px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:0 0 12px;max-width:22em;text-wrap:balance;letter-spacing:-.015em}
+.now{font-size:18px;max-width:44em;margin:0 0 22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}
+.opt{display:flex;flex-direction:column;gap:10px;text-align:left;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:16px}
+.opt[aria-checked=true]{border-color:var(--acc);background:var(--pick)}
+.opt strong{font-size:19px;line-height:1.2}.opt small{font-size:14px;color:var(--mut)}
+.opt .rec{color:var(--acc);font-weight:700;font-size:14px}
+.pic{background:var(--soft);border-radius:6px;padding:12px;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:14px;width:100%}
+.opt[aria-checked=true] .pic{background:var(--bg)}
+.row{display:flex;gap:4px}.row>*{border-radius:4px;padding:6px 4px;text-align:center;background:var(--bg);border:1px solid var(--line)}
+.opt[aria-checked=true] .row>*{background:var(--soft)}
+.opt .row>.j{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.bar{display:block}.bar>span:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}
+.trk{position:relative;height:14px;display:block;margin-bottom:4px}.trk i{display:block;height:100%;background:var(--ink);border-radius:0 3px 3px 0}.trk i.low{background:var(--acc)}
+.trk u{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--mut)}
+.bar em{font-style:normal;font-weight:700;white-space:nowrap}
+.walk{display:flex;width:100%}.walk span{flex:1;text-align:center;position:relative;padding-top:26px}
+.walk span::before{content:"";position:absolute;top:7px;left:calc(50% - 8px);width:12px;height:12px;border-radius:9px;border:2px solid var(--ink);background:var(--bg);z-index:1}
+.walk span.w::before{background:var(--acc);border-color:var(--acc)}
+.walk span+span::after{content:"";position:absolute;top:14px;right:50%;width:100%;border-top:2px solid var(--line)}
+details{border-top:1px solid var(--line);margin-top:22px;padding-top:4px}summary{cursor:pointer;font-weight:700;padding:10px 0}
+blockquote{margin:8px 0;padding:10px 14px;background:var(--soft);border-radius:6px;max-width:48em}
+details p{max-width:48em;margin:8px 0}a{color:var(--acc)}
+.ask{margin-top:22px;display:grid;gap:8px;max-width:48em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:56px;font:inherit;padding:10px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:inherit}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+nav .in{display:flex;gap:10px;align-items:center}nav span{margin-inline:auto;color:var(--mut);font-size:14px}
+.btn{min-height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--ink);background:none;font-weight:700}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.it p{margin:2px 0;max-width:50em}.it small{color:var(--mut);font-size:14px}
+.sw{display:flex}.sw button{min-height:44px;min-width:58px;border:1px solid var(--ink);background:none}.sw button:first-child{border-radius:6px 0 0 6px}.sw button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.sw [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.it textarea{grid-column:1/-1}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:16px;border-radius:6px;font:15px/1.5 ui-monospace,monospace}
+@media(max-width:600px){nav span{display:none}#next{margin-left:auto}.it{grid-template-columns:1fr}.pic{min-height:0}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vs>*{border:1px solid var(--line);border-radius:4px;padding:8px;background:var(--bg)}.vs b{display:block;color:var(--mut);font-weight:400}
+.pic svg{max-width:100%;height:auto}
+dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0;max-width:48em}
+</style>
+</head>
+<body>
+<header><b id="head"></b><div id="tabs" style="display:flex;gap:6px;flex-wrap:wrap"></div></header>
+<main id="main"></main>
+<nav><div class="in"><button class="btn" id="prev">Back</button><span>Number keys pick, arrows move</span><button class="btn p" id="next">Next</button></div></nav>
+<script type="application/json" id="deck">__DECK__</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=JSON.parse($('deck').textContent),Q=D.questions,R=D.routine??[],X=D.dropped??[],N=Q.length,KEY='deck-'+D.id;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const md=s=>esc(s).replace(/\[([^\]]+)\]\((https:[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+const PIC={
+ order:x=>`<span class="row">${x.map(b=>`<span style="flex:${b.size??1}" class="${b.mark?'j':''}">${esc(b.label)}</span>`).join('')}</span>`,
+ bars:(x,max)=>x.map(b=>`<span class="bar"><span>${esc(b.label)}<em>${esc(b.text??b.value)}</em></span><span class="trk"><i class="${b.mark?'low':''}" style="width:${b.value/max*100}%"></i>${b.line!=null?`<u style="left:calc(${b.line/max*100}% - 2px)"></u>`:''}</span></span>`).join(''),
+ steps:x=>`<span class="walk">${x.map(b=>`<span class="${b.mark?'w':''}">${esc(b.label)}</span>`).join('')}</span>`,
+ compare:x=>`<span class="vs">${x.map(b=>`<span><b>${esc(b.label)}</b>${esc(b.text)}</span>`).join('')}</span>`,
+ html:x=>x};
+const top=q=>Math.max(1e-9,...q.options.flatMap(o=>o.picture?.bars??[]).flatMap(b=>[b.value,b.line??0]));
+const pic=(p,max)=>p?`<span class="pic">${Object.keys(PIC).filter(k=>p[k]).map(k=>PIC[k](p[k],max)).join('')}${p.caption?`<span>${md(p.caption)}</span>`:''}</span>`:'';
+const block=b=>typeof b==='string'?`<p>${md(b)}</p>`:`<blockquote>${md(b.quote)}${b.source?` <span>${md(b.source)}</span>`:''}</blockquote>`;
+const CH=['Show me numbers','Quote the source','The question is unclear'];
+const LB=[...Q.map((q,i)=>({l:i+1,k:'q',q})),...(R.length||X.length?[{l:'Routine',k:'r'}]:[]),{l:'Copy',k:'c'}],LAST=LB.length-1;
+const fresh=()=>({i:0,a:{},r:{}});let st=fresh();
+const A=id=>st.a[id]??={c:null,n:'',k:[]},done=q=>{const x=st.a[q.id];return x&&(x.c!=null||x.n.trim()||x.k.length)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+$('head').textContent=D.title;
+function tabs(){$('tabs').innerHTML=LB.map((t,i)=>`<button class="tab ${t.q&&done(t.q)?'done':''}" ${i===st.i?'aria-current="step"':''} data-go="${i}" ${t.q?`aria-label="Question ${t.l}"`:''}>${t.l}</button>`).join('')}
+function text(){
+ const L=['Answers for: '+D.title,''];
+ Q.forEach((q,i)=>{const x=A(q.id),o=q.options[x.c];L.push(`${i+1}. ${q.title}`,`   ${o?o.title+(o.recommended?' (recommended)':''):'No pick'}`);if(x.k.length)L.push('   Wants: '+x.k.map(k=>CH[k]).join('; '));if(x.n.trim())L.push('   Note: '+x.n.trim())});
+ if(R.length){const go=R.filter(r=>!st.r[r.id]?.h),ho=R.filter(r=>st.r[r.id]?.h);
+  L.push('',`Routine, go ahead (${go.length}): ${go.map(r=>r.title).join('; ')||'none'}`);
+  ho.forEach(r=>L.push(`Hold: ${r.title}. ${st.r[r.id].n||''}`))}
+ if(st.x?.trim())L.push('Bring back: '+st.x.trim());
+ return L.join('\n');
+}
+function draw(){
+ st.i=Math.max(0,Math.min(LAST,st.i));tabs();const p=LB[st.i],m=$('main');
+ $('prev').style.visibility=st.i?'visible':'hidden';$('next').style.visibility=st.i===LAST?'hidden':'visible';
+ if(p.k==='q'){const q=p.q,x=A(q.id);
+  m.innerHTML=`<h1>${esc(q.title)}</h1><p class="now">${md(q.now)}</p><div class="opts" role="radiogroup" aria-label="Options">${q.options.map((o,k)=>`<button class="opt" role="radio" aria-checked="${x.c===k}" data-pick="${k}"><strong>${esc(o.title)}</strong>${o.recommended?'<span class="rec">I recommend this</span>':''}${pic(o.picture,top(q))}<span>${md(o.why)}</span>${o.catch?`<small>Catch: ${md(o.catch)}</small>`:''}</button>`).join('')}</div>
+  <div class="ask"><label for="note"><b>Something else, or not ready to answer?</b></label><div class="chips">${CH.map((c,k)=>`<button class="chip" aria-pressed="${x.k.includes(k)}" data-chip="${k}">${c}</button>`).join('')}</div><textarea id="note" placeholder="Your own answer or question">${esc(x.n)}</textarea></div>
+  ${q.followups?.length?`<details><summary>Questions you might have</summary><dl>${q.followups.map(f=>`<dt>${esc(f.q)}</dt><dd>${md(f.a)}</dd>`).join('')}</dl></details>`:''}
+  ${q.background?.length?`<details><summary>Where this comes from</summary>${q.background.map(block).join('')}</details>`:''}`;
+  $('note').oninput=e=>{x.n=e.target.value;save();tabs()};
+ }else if(p.k==='r'){
+  m.innerHTML=`<h1>${!R.length?'Nothing routine to do':R.length===1?"I'll do this unless you hold it":`I'll do these ${R.length} unless you hold one`}</h1>${R.length?'<p class="now">Each is easy to undo, already answered by you, or settled by a check. Skim, and hold anything that looks wrong.</p>':''}${R.map((r,i)=>{const h=st.r[r.id]?.h;return `<div class="it"><div><b>${esc(r.title)}</b><p>${md(r.why)}</p></div><div class="sw"><button aria-pressed="${!h}" data-r="${i}" data-h="">Go</button><button aria-pressed="${!!h}" data-r="${i}" data-h="1">Hold</button></div>${h?`<textarea id="r-${i}" aria-label="Why hold" placeholder="Why?">${esc(st.r[r.id].n)}</textarea>`:''}</div>`}).join('')}${X.length?`<details><summary>Dropped (${X.length}): not doing these</summary>${X.map(x=>`<p><b>${esc(x.title)}</b> ${md(x.why)}</p>`).join('')}<label for="undrop"><b>Dropped one that still matters?</b></label><textarea id="undrop" placeholder="Which, and why">${esc(st.x)}</textarea></details>`:''}`;
+  if($('undrop'))$('undrop').oninput=e=>{st.x=e.target.value;save()};
+  m.querySelectorAll('.it textarea').forEach(t=>t.oninput=()=>{st.r[R[+t.id.slice(2)].id].n=t.value;save()});
+ }else{const n=Q.filter(q=>!done(q)).length;
+  m.innerHTML=`<h1>${n?`${n} still open`:'All answered'}</h1><p class="now">Copy this and paste it back to the agent.</p><p><button class="btn p" id="copy">Copy answers</button> <span id="ok" role="status"></span></p><pre id="out"></pre><button class="btn" id="clr">Clear answers</button>`;
+  $('out').textContent=text();
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('ok').textContent='Copied'}catch(e){getSelection().selectAllChildren($('out'));$('ok').textContent='Selected. Press Ctrl or Cmd and C'}};
+  let s=0;$('clr').onclick=e=>{if(!s++){e.target.textContent='Click again to clear';return}st=fresh();save();draw()};
+ }
+}
+const go=i=>{st.i=i;draw();save();scrollTo(0,0)};
+const keep=(f,sel)=>{f();save();const y=scrollY;draw();scrollTo(0,y);document.querySelector(sel)?.focus({preventScroll:true})};
+const cur=()=>LB[st.i].q;
+const pick=k=>{const x=A(cur().id);keep(()=>x.c=x.c===k?null:k,`[data-pick="${k}"]`)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)go(+d.go);else if(d.pick)pick(+d.pick);
+ else if(d.chip){const x=A(cur().id),k=+d.chip;keep(()=>x.k=x.k.includes(k)?x.k.filter(z=>z!==k):[...x.k,k],`[data-chip="${k}"]`)}
+ else if(d.r)keep(()=>(st.r[R[d.r].id]??={n:''}).h=!!d.h,d.h?'#r-'+d.r:`[data-r="${d.r}"][data-h=""]`)});
+$('prev').onclick=()=>go(st.i-1);$('next').onclick=()=>go(st.i+1);
+document.addEventListener('keydown',e=>{if(e.target.matches('textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(st.i+(e.key==='ArrowRight'?1:-1))}
+ else if(cur()&&/^[1-9]$/.test(e.key)&&cur().options[e.key-1])pick(e.key-1)});
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s?.a&&s.r)st=s}catch(e){}
+draw();
+}
+</script>
+</body>
+</html>

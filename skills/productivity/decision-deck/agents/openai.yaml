@@ -1,0 +1,3 @@
+interface:
+  display_name: "Decision Deck"
+  short_description: "Answer a pile of agent questions in minutes, one page each"
