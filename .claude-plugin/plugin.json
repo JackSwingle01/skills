@@ -35,6 +35,7 @@
     "./skills/engineering/codebase-design",
     "./skills/engineering/code-review",
     "./skills/engineering/pr",
+    "./skills/engineering/explain-diff-html",
     "./skills/engineering/retro",
     "./skills/engineering/mechanize",
     "./skills/engineering/verification",
@@ -47,6 +48,7 @@
     "./skills/productivity/teach",
     "./skills/productivity/to-questionnaire",
     "./skills/productivity/wait-what",
+    "./skills/productivity/explain-topic-html",
     "./skills/productivity/writing-for-agents"
   ]
 }
