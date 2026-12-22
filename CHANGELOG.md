@@ -1,5 +1,15 @@
 # mattpocock-skills
 
+## 1.9.0
+
+### Minor Changes
+
+- [#22](https://github.com/JackSwingle01/skills/pull/22) [`d0488df`](https://github.com/JackSwingle01/skills/commit/d0488df38a590823a170abbdda32647619394e3f) Thanks [@JackSwingle01](https://github.com/JackSwingle01)! - New model-invoked **`decision-deck`** skill. It turns a pile of open questions (a loose-ends ticket, review findings, a grilling round) into one HTML page with a decision per screen: how things work today, a picture of what each option changes, a recommendation, and room to push back. The agent sorts the pile first, so routine items sit on one go-or-hold list, and writes only the content: a bundled `build.mjs` checks it and fills the page. Answers are copied back as text. **`dev-flow`** routes to it.
+
+- [#23](https://github.com/JackSwingle01/skills/pull/23) [`7404824`](https://github.com/JackSwingle01/skills/commit/7404824763f06f010162ab148e5cced04313a28e) Thanks [@JackSwingle01](https://github.com/JackSwingle01)! - New model-invoked **`explain-diff-html`** skill. It explains a code change, diff, branch, or PR as one self-contained HTML page: background on the existing system, the intuition behind the change with diagrams and toy data, a walkthrough of the code, and a five-question interactive quiz that ramps from easy to very hard and ends on two questions about cases the page doesn't spell out. A bundled `quiz.js` shuffles the options and spreads the correct answers across positions, and the skill holds the options to similar length and specificity, so the answer can't be guessed from its shape. The page is saved outside the repo with a dated filename. Based on Geoffrey Litt's prompt of the same name. **`dev-flow`** routes to it.
+
+- [#23](https://github.com/JackSwingle01/skills/pull/23) [`fab78be`](https://github.com/JackSwingle01/skills/commit/fab78be8e2100e22f6b4d4f53bc19fb02f0c6be2) Thanks [@JackSwingle01](https://github.com/JackSwingle01)! - New model-invoked **`explain-topic-html`** skill. It explains a concept, theory, system, or historical episode as one interactive HTML page: background, fundamentals, intuition, the substance, where the intuitions break and what is contested, a five-question quiz, and where to go deeper. The quiz ramps from easy to very hard and ends on two questions that apply the material to a new case, with the same `quiz.js` and option rules as **`explain-diff-html`**. Based on Geoffrey Litt's `explain-diff-html` prompt. **`dev-flow`** routes to it.
+
 ## 1.8.0
 
 ### Minor Changes
