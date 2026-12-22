@@ -38,8 +38,9 @@ Choose two or three diagram patterns and reuse them, so the reader learns to rea
 
 ## Quiz
 
-The quiz tells the reader whether they understood, so someone who skimmed should fail it. Aim for medium difficulty: answerable from the page, but only by reasoning about it.
+The quiz tells the reader whether they understood, so someone who skimmed should fail it.
 
+- Ramp the difficulty: easy, medium, medium, hard, very hard. The last two are **transfer** questions: the reader applies the change to an input, caller, or failure the page never spells out, and can work out the answer from what it does explain.
 - Ask what happens, why, or what would break: behaviour, causes, contracts, edge cases, trade-offs. An answer that can be matched to a phrase on the page tests search, not understanding.
 - Build each distractor from a mistake a real reader of this change could make, such as assuming the old behaviour still holds.
 - Write options as **lookalikes**: the same length, grammar, specificity, and confidence. The usual tell is a correct answer that is longer and more carefully qualified. Count characters with a script: the correct option is the longest in at most two of the five questions. Fix a failure by trimming the correct option or making a distractor more specific.

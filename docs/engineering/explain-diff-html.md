@@ -13,7 +13,8 @@ Type `/explain-diff-html`, or the agent reaches for it automatically when you as
 | You need to understand a diff, branch, or PR you didn't write or didn't follow closely | `explain-diff-html` |
 | You want problems found in the diff | [code-review](../../skills/engineering/code-review/SKILL.md) |
 | You want a short body a reviewer can scan | [pr](../../skills/engineering/pr/SKILL.md) |
-| You want to learn a topic over several sessions, not one change | [teach](../../skills/productivity/teach/SKILL.md) |
+| You want to understand a topic, not a change | [explain-topic-html](../../skills/productivity/explain-topic-html/SKILL.md) |
+| You want to learn a topic over several sessions | [teach](../../skills/productivity/teach/SKILL.md) |
 
 ## The page
 
@@ -22,7 +23,7 @@ One long page with a table of contents, in four sections:
 - **Background**: the existing system, first broadly for a newcomer (skip it if you know the code), then narrowed to what this change touches.
 - **Intuition**: the essence of the change, with concrete toy data and diagrams.
 - **Code**: a high-level walkthrough, grouped in the order that makes sense to read, not the order of the files.
-- **Quiz**: five multiple-choice questions with feedback on each answer. Options are written as **lookalikes** and shuffled each time the page loads, so neither length nor position gives the answer away.
+- **Quiz**: five multiple-choice questions with feedback on each answer, ramping from easy to very hard. The last two are **transfer** questions: they apply the change to a case the page doesn't spell out. Options are written as **lookalikes** and shuffled each time the page loads, so neither length nor position gives the answer away.
 
 ## Common questions
 
